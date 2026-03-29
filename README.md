@@ -370,5 +370,5 @@ Built as a field investigation tool prioritizing **privacy**, **accessibility**,
 **Last Updated**: March 29, 2026  
 **Version**: 1.0.0  
 **Supported on**: Windows, macOS, Linux (Node.js compatible)
-#   O p e n P a w s _ p r o j e c t  
+ 
  
