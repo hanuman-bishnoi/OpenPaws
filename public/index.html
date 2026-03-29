@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>OpenPaws Field Investigation Logger</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <main class="app" id="appRoot">
+      <header class="app-header">
+        <h1>Field Logger</h1>
+        <p class="status" id="networkStatus">Checking network...</p>
+      </header>
+
+      <section class="panel investigation-panel">
+        <label for="investigationId">Investigation ID</label>
+        <input id="investigationId" type="text" placeholder="e.g. MH-PUNE-2026-04" />
+      </section>
+
+      <section class="panel note-panel">
+        <label for="noteInput">Observation Note</label>
+        <textarea id="noteInput" rows="4" placeholder="Describe conditions, observed acts, equipment status, animals, handlers..."></textarea>
+
+        <div class="chips" id="quickChips"></div>
+
+        <div class="meta-row">
+          <span id="severityBadge" class="badge">Severity: 1</span>
+          <span id="gpsBadge" class="badge muted">GPS pending</span>
+        </div>
+      </section>
+
+      <section class="panel media-panel">
+        <label for="mediaInput">Capture Media</label>
+        <input id="mediaInput" type="file" accept="image/*,video/*" capture="environment" multiple />
+        <div id="mediaList" class="media-list"></div>
+      </section>
+
+      <section class="panel flags-panel">
+        <h2>Legal Flag Preview</h2>
+        <ul id="flagsList"></ul>
+      </section>
+
+      <section class="panel queue-panel">
+        <h2>Offline Queue</h2>
+        <p id="queueCount">0 unsynced entries</p>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Primary">
+        <button id="syncBtn" class="nav-btn">Sync</button>
+        <button id="logsBtn" class="nav-btn">View Logs</button>
+        <button id="exportBtn" class="nav-btn">Export JSON</button>
+        <button id="reportBtn" class="nav-btn">Open PDF</button>
+      </nav>
+
+      <button id="fabSave" class="fab" aria-label="Save evidence entry">Save Entry</button>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
